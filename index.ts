@@ -1,10 +1,13 @@
 import express from 'express';
+import { usersRouter } from './routes/users.routes.ts';
+import { errors, notFound } from './middleware/errors.middleware.ts';
 
 const app = express();
-const port = process.env.PORT ?? '3001';
 
 app.use(express.json());
+app.use(usersRouter);
+app.use(notFound, errors);
 
-app.listen(port, () => {
-  console.log(`Server is running on port ${port}`);
-});
+const port = process.env.PORT ?? '3001';
+
+app.listen(Number(port), () => console.log(`Listening on ${port}`));
